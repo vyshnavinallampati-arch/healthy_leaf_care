@@ -1,1 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Leaf Care</title>
 
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f8ed;
+  color: #23452b;
+}
+
+header {
+  background: #246b36;
+  color: white;
+  padding: 22px;
+  text-align: center;
+}
+
+.container {
+  max-width: 750px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px #0001;
+}
+
+h2 {
+  color: #246b36;
+}
+
+.upload {
+  border: 2px dashed #48a45b;
+  padding: 25px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+
+button {
+  padding: 13px 20px;
+  background: #278b43;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 8px 4px;
+  font-size: 16px;
+}
+
+button:hover {
+  background: #17652e;
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 300px;
+  margin-top: 15px;
+  border-radius: 10px;
+  display: none;
+}
+
+#result {
+  display: none;
+  background: #eaf7e9;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #527454;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🌿 Healthy Leaf Care</h1>
+  <p>Plant Disease Detection & Care</p>
+</header>
+
+<div class="container">
+
+<h2>🌱 Diagnose Your Plant</h2>
+<p>Upload a leaf image and select the symptoms.</p>
+
+<div class="upload">
+  <h3>Upload Leaf Image</h3>
+  <input type="file" id="leafImage"
+  accept="image/*" onchange="previewImage(event)">
+
+  <img id="preview" alt="Leaf preview">
+</div>
+
+<h3>Select Leaf Symptoms</h3>
+
+<select id="symptom">
+  <option value="">Select symptoms</option>
+  <option value="yellow">Yellow leaves</option>
+  <option value="brown">Brown spots</option>
+  <option value="white">White powder on leaves</option>
+  <option value="holes">Holes in leaves</option>
+  <option value="curling">Curled leaves</option>
+  <option value="healthy">No visible symptoms</option>
+</select>
+
+<textarea id="details"
+placeholder="Enter additional plant details (optional)"></textarea>
+
+<button onclick="diagnose()">🔍 Diagnose Leaf</button>
+<button onclick="resetForm()">Reset</button>
+
+<div id="result">
+  <h2>🌿 Diagnosis Result</h2>
+  <h3 id="disease"></h3>
+  <p id="description"></p>
+  <h3>Recommended Care:</h3>
+  <p id="treatment"></p>
+</div>
+
+</div>
+
+<footer>
+  <p>© 2026 Healthy Leaf Care 🌿</p>
+  <p>Plant health starts with care!</p>
+</footer>
+
+<script>
+
+function previewImage(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please upload an image file.");
+    return;
+  }
+
+  const image = document.getElementById("preview");
+  image.src = URL.createObjectURL(file);
+  image.style.display = "block";
+}
+
+function diagnose() {
+
+  const image = document.getElementById("leafImage").files[0];
+  const symptom = document.getElementById("symptom").value;
+
+  if (!image) {
+    alert("Please upload a leaf image!");
+    return;
+  }
+
+  if (!symptom) {
+    alert("Please select leaf symptoms!");
+    return;
+  }
+
+  let name = "";
+  let description = "";
+  let treatment = "";
+
+  switch(symptom) {
+
+    case "yellow":
+      name = "Possible Nutrient Deficiency";
+      description = "Yellow leaves may be caused by nutrient deficiency, watering problems or other plant stress.";
+      treatment = "Check soil moisture, ensure proper drainage and review the plant's nutrient needs.";
+      break;
+
+    case "brown":
+      name = "Possible Leaf Spot Disease";
+      description = "Brown spots can be associated with fungal or bacterial infections.";
+      treatment = "Remove badly affected leaves, avoid wetting foliage and improve air circulation.";
+      break;
+
+    case "white":
+      name = "Possible Powdery Mildew";
+      description = "White powder-like patches can indicate powdery mildew.";
+      treatment = "Improve airflow, remove affected leaves and avoid overcrowding plants.";
+      break;
+
+    case "holes":
+      name = "Possible Pest Damage";
+      description = "Holes in leaves may be caused by insects or other pests.";
+      treatment = "Inspect both sides of leaves and identify pests before choosing a treatment.";
+      break;
+
+    case "curling":
+      name = "Possible Plant Stress";
+      description = "Leaf curling may be related to pests, heat, watering or environmental stress.";
+      treatment = "Check for pests, maintain suitable watering and protect the plant from extreme heat.";
+      break;
+
+    case "healthy":
+      name = "No Visible Symptoms Selected";
+      description = "You have reported no visible leaf symptoms.";
+      treatment = "Continue proper watering, sunlight and regular plant monitoring.";
+      break;
+  }
+
+  document.getElementById("disease").innerText = name;
+  document.getElementById("description").innerText = description;
+  document.getElementById("treatment").innerText = treatment;
+
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("result").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function resetForm() {
+  document.getElementById("leafImage").value = "";
+  document.getElementById("symptom").value = "";
+  document.getElementById("details").value = "";
+  document.getElementById("preview").style.display = "none";
+  document.getElementById("result").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
